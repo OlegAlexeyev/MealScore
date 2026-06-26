@@ -1,0 +1,15 @@
+*.iml
+.gradle
+/local.properties
+/.idea/
+.DS_Store
+/build
+/server/build
+/server/.gradle
+/server/data
+*.mv.db
+*.trace.db
+/captures
+.externalNativeBuild
+.cxx
+local.properties
