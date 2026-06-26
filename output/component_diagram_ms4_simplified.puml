@@ -1,0 +1,94 @@
+@startuml
+title MealScore Komponentendiagramm - MS4
+
+' Layout bewusst einfach halten:
+' - keine separaten Interface-Kreise, weil diese im Rendering schnell ueberlappen
+' - Schnittstellen stehen direkt in den Komponenten und an den Pfeilen
+' - Komponenten sind grob genug fuer das Architekturdiagramm, aber nah an der Implementierung
+
+!pragma layout smetana
+top to bottom direction
+
+skinparam componentStyle rectangle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam nodesep 80
+skinparam ranksep 70
+skinparam defaultFontSize 14
+skinparam packageTitleAlignment center
+
+skinparam component {
+  BackgroundColor #F8FAFF
+  BorderColor #4B638F
+  FontColor #1F2A44
+}
+
+skinparam package {
+  BackgroundColor #F3F6FC
+  BorderColor #8CA0C8
+  FontColor #1F2A44
+}
+
+skinparam database {
+  BackgroundColor #EEF4FF
+  BorderColor #4B638F
+}
+
+package "Android App" as Android {
+
+  component "View / GUI\n(Compose Screens)" as View
+
+  component "ViewModels\n(Home, Food, Meal,\nMealCreate, Settings)\n\nbietet:\n- IViewModelActions\nbenoetigt:\n- IFoodRepository\n- IMealRepository\n- ISettingsRepository\n- IEvaluationService\n- ISyncRepository\n- IImportExportService" as VM
+
+  component "Local Repositories\n(Food, Meal, Settings)\n\nbieten:\n- IFoodRepository\n- IMealRepository\n- ISettingsRepository\nbenoetigen:\n- FoodDao / MealDao\n- SharedPreferences" as LocalRepos
+
+  component "EvaluationEngine\n\nbietet:\n- IEvaluationService\nintern:\n- NutritionCalculator\n- ScoreCalculator\n- RecommendationEngine" as Eval
+
+  component "ImportExportService\n\nbietet:\n- IImportExportService\nbenoetigt:\n- IFoodRepository\n- IMealRepository" as ImportExport
+
+  component "RemoteSyncRepository\n\nbietet:\n- ISyncRepository\nbenoetigt:\n- IRemoteApi\n- IFoodRepository\n- IMealRepository\n- ISettingsRepository" as Sync
+
+  component "Retrofit RemoteApiClient\n\nbietet:\n- IRemoteApi\nbenoetigt:\n- HTTP/JSON" as Retrofit
+
+  database "LocalDatabase\n(Room / SQLite)\n\nbietet:\n- FoodDao\n- MealDao" as Room
+
+  database "SharedPreferences\n\nbietet:\n- lokale Einstellungen" as Prefs
+}
+
+package "Backend / Server" as Backend {
+
+  component "REST Controller\n(Food, Meal, Sync, Health)\n\nbieten:\n- REST/JSON API\nbenoetigen:\n- Server Repositories" as Rest
+
+  component "Server Repositories\n(Spring Data JPA)\n\nbieten:\n- JPA Repository API\nbenoetigen:\n- H2 Datenbank" as ServerRepos
+
+  database "ServerDatabase\n(H2)\n\nbietet:\n- persistente Serverdaten" as ServerDb
+}
+
+' Hauptfluss
+View --> VM : IViewModelActions
+VM --> LocalRepos : Repository-Interfaces
+VM --> Eval : IEvaluationService
+VM --> ImportExport : IImportExportService
+VM --> Sync : ISyncRepository
+
+' lokale Speicherung
+LocalRepos --> Room : FoodDao / MealDao
+LocalRepos --> Prefs : Settings
+
+' Service-Abhaengigkeiten
+ImportExport --> LocalRepos : liest/schreibt lokale Daten
+Sync --> LocalRepos : Upload/Download lokaler Daten
+Sync --> Retrofit : IRemoteApi
+
+' Server-Kommunikation
+Retrofit --> Rest : HTTP/JSON
+Rest --> ServerRepos : JPA-Zugriff
+ServerRepos --> ServerDb : persistiert
+
+note bottom
+  DTOs, Mapper, Entities und einzelne Hilfsklassen sind bewusst nicht als eigene Komponenten dargestellt.
+  Die Schnittstellen sind auf Architektur-Ebene angegeben: entweder als angebotene/benoetigte APIs in den Komponenten
+  oder als Beschriftung der Abhaengigkeitspfeile.
+end note
+
+@enduml

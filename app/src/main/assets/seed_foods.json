@@ -1,0 +1,202 @@
+[
+  {
+    "name": "Apfel",
+    "category": "FRUIT",
+    "kcalPer100g": 52.0,
+    "proteinPer100g": 0.3,
+    "carbsPer100g": 14.0,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 2.4,
+    "tags": ["Kohlenhydrate", "Ballaststoffe"]
+  },
+  {
+    "name": "Banane",
+    "category": "FRUIT",
+    "kcalPer100g": 89.0,
+    "proteinPer100g": 1.1,
+    "carbsPer100g": 23.0,
+    "fatPer100g": 0.3,
+    "fiberPer100g": 2.6,
+    "tags": ["Kohlenhydrate", "Kalium"]
+  },
+  {
+    "name": "Brokkoli",
+    "category": "VEGETABLE",
+    "kcalPer100g": 34.0,
+    "proteinPer100g": 2.8,
+    "carbsPer100g": 7.0,
+    "fatPer100g": 0.4,
+    "fiberPer100g": 2.6,
+    "tags": ["Ballaststoffe", "Vitamin C"]
+  },
+  {
+    "name": "Haferflocken",
+    "category": "GRAIN",
+    "kcalPer100g": 389.0,
+    "proteinPer100g": 13.5,
+    "carbsPer100g": 58.7,
+    "fatPer100g": 7.0,
+    "fiberPer100g": 10.0,
+    "tags": ["Ballaststoffe", "Komplexe KH"]
+  },
+  {
+    "name": "Milch 3,5 %",
+    "category": "DAIRY",
+    "kcalPer100g": 64.0,
+    "proteinPer100g": 3.3,
+    "carbsPer100g": 4.8,
+    "fatPer100g": 3.5,
+    "fiberPer100g": 0.0,
+    "tags": ["Protein", "Kalzium"]
+  },
+  {
+    "name": "Hähnchenbrust",
+    "category": "MEAT_FISH",
+    "kcalPer100g": 110.0,
+    "proteinPer100g": 23.0,
+    "carbsPer100g": 0.0,
+    "fatPer100g": 2.0,
+    "fiberPer100g": 0.0,
+    "tags": ["Protein", "Niedriges Fett"]
+  },
+  {
+    "name": "Reis",
+    "category": "GRAIN",
+    "kcalPer100g": 130.0,
+    "proteinPer100g": 2.7,
+    "carbsPer100g": 28.0,
+    "fatPer100g": 0.3,
+    "fiberPer100g": 0.4,
+    "tags": ["Kohlenhydrate"]
+  },
+  {
+    "name": "Paprika",
+    "category": "VEGETABLE",
+    "kcalPer100g": 31.0,
+    "proteinPer100g": 1.0,
+    "carbsPer100g": 6.0,
+    "fatPer100g": 0.3,
+    "fiberPer100g": 2.1,
+    "tags": ["Vitamin C", "Ballaststoffe"]
+  },
+  {
+    "name": "Zucchini",
+    "category": "VEGETABLE",
+    "kcalPer100g": 17.0,
+    "proteinPer100g": 1.2,
+    "carbsPer100g": 3.1,
+    "fatPer100g": 0.3,
+    "fiberPer100g": 1.0,
+    "tags": ["Kalorienarm"]
+  },
+  {
+    "name": "Olivenöl",
+    "category": "FAT_OIL",
+    "kcalPer100g": 884.0,
+    "proteinPer100g": 0.0,
+    "carbsPer100g": 0.0,
+    "fatPer100g": 100.0,
+    "fiberPer100g": 0.0,
+    "tags": ["Fett"]
+  },
+  {
+    "name": "Salz",
+    "category": "SPICE",
+    "kcalPer100g": 0.0,
+    "proteinPer100g": 0.0,
+    "carbsPer100g": 0.0,
+    "fatPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "tags": ["Gewürz"]
+  },
+  {
+    "name": "Pfeffer",
+    "category": "SPICE",
+    "kcalPer100g": 251.0,
+    "proteinPer100g": 10.4,
+    "carbsPer100g": 64.0,
+    "fatPer100g": 3.3,
+    "fiberPer100g": 25.0,
+    "tags": ["Gewürz"]
+  },
+  {
+    "name": "Quark",
+    "category": "DAIRY",
+    "kcalPer100g": 98.0,
+    "proteinPer100g": 12.0,
+    "carbsPer100g": 4.0,
+    "fatPer100g": 4.0,
+    "fiberPer100g": 0.0,
+    "tags": ["Protein", "Kalzium"]
+  },
+  {
+    "name": "Magerquark",
+    "category": "DAIRY",
+    "kcalPer100g": 67.0,
+    "proteinPer100g": 12.0,
+    "carbsPer100g": 4.0,
+    "fatPer100g": 0.2,
+    "fiberPer100g": 0.0,
+    "tags": ["Protein", "Niedriges Fett"]
+  },
+  {
+    "name": "Lachs",
+    "category": "MEAT_FISH",
+    "kcalPer100g": 208.0,
+    "proteinPer100g": 20.0,
+    "carbsPer100g": 0.0,
+    "fatPer100g": 13.0,
+    "fiberPer100g": 0.0,
+    "tags": ["Protein", "Omega 3"]
+  },
+  {
+    "name": "Ei",
+    "category": "MEAT_FISH",
+    "kcalPer100g": 155.0,
+    "proteinPer100g": 13.0,
+    "carbsPer100g": 1.1,
+    "fatPer100g": 11.0,
+    "fiberPer100g": 0.0,
+    "tags": ["Protein"]
+  },
+  {
+    "name": "Kartoffeln",
+    "category": "GRAIN",
+    "kcalPer100g": 77.0,
+    "proteinPer100g": 2.0,
+    "carbsPer100g": 17.0,
+    "fatPer100g": 0.1,
+    "fiberPer100g": 2.2,
+    "tags": ["Kohlenhydrate", "Kalium"]
+  },
+  {
+    "name": "Nudeln",
+    "category": "GRAIN",
+    "kcalPer100g": 158.0,
+    "proteinPer100g": 5.8,
+    "carbsPer100g": 30.9,
+    "fatPer100g": 0.9,
+    "fiberPer100g": 1.8,
+    "tags": ["Kohlenhydrate"]
+  },
+  {
+    "name": "Feta",
+    "category": "DAIRY",
+    "kcalPer100g": 264.0,
+    "proteinPer100g": 14.2,
+    "carbsPer100g": 4.1,
+    "fatPer100g": 21.3,
+    "fiberPer100g": 0.0,
+    "tags": ["Protein", "Fett"]
+  },
+  {
+    "name": "Mozzarella",
+    "category": "DAIRY",
+    "kcalPer100g": 280.0,
+    "proteinPer100g": 18.0,
+    "carbsPer100g": 2.2,
+    "fatPer100g": 22.0,
+    "fiberPer100g": 0.0,
+    "tags": ["Protein", "Kalzium"]
+  }
+]
